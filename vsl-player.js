@@ -32,6 +32,10 @@
     ".mp-player.laedt .mp-laden{display:block}" +
     "@keyframes mp-dreh{to{transform:rotate(360deg)}}" +
     "@media (max-width:560px){.mp-start-knopf{gap:8px}.mp-start-kreis{width:56px;height:56px;box-shadow:0 0 0 6px rgba(56,96,234,.25),0 12px 40px -10px rgba(56,96,234,.7)}.mp-start-kreis svg{width:22px;height:22px;margin-left:0}.mp-start-text{font-size:12px;padding:5px 10px}.mp-leiste{gap:4px;padding:20px 8px 6px}.mp-zeit{font-size:11px}.mp-k.mp-tempo{display:none}}" +
+    ".mp-player.vorlauf .mp-start{background:none}.mp-player.vorlauf .mp-start{place-items:end center;padding-bottom:2.2%}.mp-player.vorlauf .mp-start-knopf{flex-direction:row;padding:9px 18px;border-radius:999px;background:rgba(47,107,255,.92);gap:9px}" +
+    ".mp-player.vorlauf .mp-start .mp-start-kreis{width:22px;height:22px;background:none;box-shadow:none}.mp-player.vorlauf .mp-start .mp-start-kreis svg{width:22px;height:22px}" +
+    ".mp-player.vorlauf .mp-start .mp-start-text{display:block;padding:0;background:none;backdrop-filter:none;font-size:15px;line-height:1.2;text-align:center}" +
+    "@media (max-width:560px){.mp-player.vorlauf .mp-start-knopf{padding:5px 11px;gap:6px}.mp-player.vorlauf .mp-start .mp-start-kreis,.mp-player.vorlauf .mp-start .mp-start-kreis svg{width:15px;height:15px}.mp-player.vorlauf .mp-start .mp-start-text{font-size:11px}}" +
     "@media (prefers-reduced-motion:reduce){.mp-start-kreis,.mp-leiste{transition:none}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -88,8 +92,33 @@
         tempo = leiste.querySelector(".mp-tempo"), ton = leiste.querySelector(".mp-ton"), voll = leiste.querySelector(".mp-voll");
 
     var gestartet = false, gemeldet = {}, ausblenden = null;
+    /* Vorlauf (data-auto): läuft stumm an, sobald das Video im Bild ist. Ein Klick startet es mit Ton von vorn
+       (bzw. an der gemerkten Stelle). Im Vorlauf wird nichts gezählt und keine Stelle gemerkt. */
+    var kreis = start.querySelector(".mp-start-kreis"), text = start.querySelector(".mp-start-text"), textAlt = text.innerHTML;
+    var auto = box.hasAttribute("data-auto") && "IntersectionObserver" in window &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData);
+    var waechter = null;
+    function vorlaufAus() { box.classList.remove("vorlauf"); kreis.innerHTML = I.play; text.innerHTML = textAlt; }
+    function vorlaufEnde() {
+      if (waechter) { waechter.disconnect(); waechter = null; }
+      vorlaufAus(); v.loop = false; v.muted = false; v.preload = "metadata";
+      if (v.readyState) v.currentTime = 0;
+    }
+    if (auto) {
+      v.muted = true; v.loop = true; v.preload = "none";
+      waechter = new IntersectionObserver(function (es) {
+        if (gestartet) return;
+        if (!es[es.length - 1].isIntersecting) { v.pause(); return; }
+        if (document.querySelector(".mp-player:not(.unberuehrt):not(.laeuft-nicht)")) return;
+        box.classList.add("vorlauf"); kreis.innerHTML = I.stumm;
+        text.innerHTML = "Klick für Ton";
+        var p = v.play(); if (p && p.catch) p.catch(function (f) { if (!gestartet && f.name === "NotAllowedError") vorlaufAus(); });
+      }, { threshold: 0.5 });
+      waechter.observe(box);
+    }
     function spiel() {
       if (!gestartet) {
+        if (auto) vorlaufEnde();
         gestartet = true; box.classList.remove("unberuehrt");
         if (gemerkt > 20 && v.duration && gemerkt < v.duration - 15) v.currentTime = gemerkt;
         else if (gemerkt > 20) { v.addEventListener("loadedmetadata", function () { if (gemerkt < v.duration - 15) v.currentTime = gemerkt; }, { once: true }); }
@@ -110,7 +139,7 @@
     box.addEventListener("touchstart", zeigen, { passive: true });
 
     v.addEventListener("play", function () { pp.innerHTML = I.pause; pp.setAttribute("aria-label", "Pause"); box.classList.remove("laeuft-nicht"); zeigen(); });
-    v.addEventListener("pause", function () { pp.innerHTML = I.play; pp.setAttribute("aria-label", "Abspielen"); box.classList.add("laeuft-nicht"); merk(schluessel, String(v.currentTime)); });
+    v.addEventListener("pause", function () { pp.innerHTML = I.play; pp.setAttribute("aria-label", "Abspielen"); box.classList.add("laeuft-nicht"); if (gestartet) merk(schluessel, String(v.currentTime)); });
     v.addEventListener("waiting", function () { box.classList.add("laedt"); });
     ["playing", "canplay", "pause"].forEach(function (e) { v.addEventListener(e, function () { box.classList.remove("laedt"); }); });
     v.addEventListener("loadedmetadata", function () { ges.textContent = zeit(v.duration); });
@@ -129,6 +158,7 @@
 
     var zuletztGemerkt = 0;
     v.addEventListener("timeupdate", function () {
+      if (!gestartet) return;
       var d = v.duration || 0, t = v.currentTime;
       jetzt.textContent = zeit(t);
       var pr = d ? t / d * 100 : 0;

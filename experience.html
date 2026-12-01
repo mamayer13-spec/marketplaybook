@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Was sich für Mitglieder von Market Playbook verändert hat: Videogespräche, Nachrichten und Stimmen." />
 <meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Market Playbook" />
+<meta property="og:title" content="Market Playbook" />
+<meta property="og:description" content="Erfahrungen unserer Mitglieder: Videos, Gespräche und Nachrichten." />
+<meta property="og:url" content="https://www.marketplaybook.de/experience" />
+<meta property="og:image" content="https://www.marketplaybook.de/og-bild.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/mp-zeichen-verlauf.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="/icon-tab.png" />
@@ -256,111 +263,158 @@ section.block{padding-top:96px}
 .studie .mp-start-text{display:none}
 @media (max-width:860px){.studien{grid-template-columns:1fr}}
 
+/* Umbau 1.12.2026 nach Goh (Manuel): Dachzeile + Nutzen-Überschrift, Vorlauf der Videos, Case Studies vor YouTube,
+   YouTube direkt eingebettet mit Namenspille und Haken */
+/* Ohne Glow, Verlauf und Einflug (Manuel 1.12.): neutraler Grund, Blau nur als Akzent */
+html,body{background:#0b0b0c}
+.hero:before{display:none}
+.logo{display:block;width:48px;margin:0 auto 22px}
+.logo img{display:block}
+.rein,.einblenden{opacity:1;transform:none;animation:none;transition:none}
+.verlauf{background:none;-webkit-text-fill-color:#4d95ff;color:#4d95ff;animation:none}
+.video-block{border-radius:14px!important;box-shadow:none!important}
+.fall{background:#111113;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cs{background:#111113}
+.cs .ks-bild:after{background:linear-gradient(transparent,#111113)}
+.cs header i{background:#2f6bff}
+.ks-bild:hover,.ks-bild:focus-visible{transform:none}
+.mp-start-kreis{box-shadow:none!important}
+footer{background:#0b0b0c}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.14;letter-spacing:-.03em;max-width:22em}
+.hero p.unter{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--text);max-width:none;margin:0 auto}
+.hero{padding-top:28px}
+.kopfzeile h2.kasten{display:inline-block;padding:8px 18px 10px;border-radius:12px;background:#2f6bff;color:#fff}
+/* Der schwarze Rand steckt in den 4 Videos (Bildfeld 1770x800 ab 74/140 in 1920x1080): hier weggeschnitten */
+.studie .mp-player{aspect-ratio:1770/800;margin:0 0 12px;background:#000}
+.studie .mp-player:not(:fullscreen) video{inset:auto;left:-4.181%;top:-17.5%;width:108.475%;height:135%;max-width:none;object-fit:fill}
+.studie .mp-player:fullscreen{aspect-ratio:auto}
+.studie h3{margin-bottom:10px;font-size:17px}
+/* Case Studies versetzt wie bei Goh, aber unten bündig: 3 feste Spalten, die Höhen gleicht das Skript unten an (Manuel 1.12.) */
+.sp{display:contents}
+/* weiße Schnittkanten in drei Screenshots wegdrücken */
+.cs img[src$="k4.jpg"]{transform:scale(1.03);transform-origin:50% 0}
+.cs img[src$="k6.jpg"]{transform:scale(1.04);transform-origin:0 0}
+.cs img[src$="k8.jpg"]{transform:scale(1.03);transform-origin:50% 100%}
+@media (min-width:701px){
+  .wand-rahmen{max-width:1140px}
+  .wand{display:flex;gap:18px;align-items:flex-start}
+  .sp{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:18px}
+  .cs .ks-bild{margin-top:0;height:auto;aspect-ratio:var(--ar)}
+  .cs .ks-bild:after{height:34px}
+  .cs-satz{min-height:0}
+}
+.stimme .pille{display:table;margin:0 auto 16px;padding:8px 18px;border-radius:999px;background:rgba(77,149,255,.10);box-shadow:inset 0 0 0 1px rgba(77,149,255,.38);font-size:15px;font-weight:500;letter-spacing:-.01em;text-align:center;text-wrap:balance}
+.stimme .pille span{font-weight:700;color:#8fb4ff;margin-left:4px}
+.stimme .yt{border-radius:18px;margin:0 0 14px}
+.stimme ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.stimme li{position:relative;padding-left:26px;font-size:15px;line-height:1.4;color:#d6d9e0}
+.stimme li:before{content:"";position:absolute;left:2px;top:.22em;width:6px;height:11px;border:solid #4d95ff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+#breakdowns .faelle{gap:44px 24px}
+
 .hinweis-fuss{max-width:760px;margin:60px auto 0;text-align:center;color:var(--leise);font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
 <main>
   <section class="hero spalte">
-    <a class="zeichen" href="/" aria-label="Market Playbook">
-      <div class="schein"></div><div class="ring"></div><div class="glas"></div><div class="kante"></div><div class="blitz"></div>
-      <div class="buch">
-        <svg class="l" viewBox="0 0 32 32"><defs><linearGradient id="bl" x1="2.8" y1="4.6" x2="29.2" y2="26.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7288CE"/></linearGradient></defs><path transform="translate(0 .95)" d="M14.4 9 C 10 5.5, 6.2 4.6, 2.8 5.5 V21.5 C 6.2 20.8, 10 21.6, 14.4 25.5 Z" fill="url(#bl)" stroke="url(#bl)" stroke-width="1.2" stroke-linejoin="round"/></svg>
-        <svg class="r" viewBox="0 0 32 32"><defs><linearGradient id="br" x1="2.8" y1="4.6" x2="29.2" y2="26.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CBD9FF"/><stop offset="1" stop-color="#263E96"/></linearGradient></defs><path transform="translate(0 .95)" d="M17.6 9 C 22 5.5, 25.8 4.6, 29.2 5.5 V21.5 C 25.8 20.8, 22 21.6, 17.6 25.5 Z" fill="url(#br)" stroke="url(#br)" stroke-width="1.2" stroke-linejoin="round"/></svg>
-        <svg class="blatt" viewBox="0 0 32 32"><path transform="translate(0 .95)" d="M17.6 9 C 22 5.5, 25.8 4.6, 29.2 5.5 V21.5 C 25.8 20.8, 22 21.6, 17.6 25.5 Z" fill="#dfe6ff"/></svg>
-      </div>
-    </a>
-    <h1 class="rein d2">Das sagen unsere <span class="verlauf">Mitglieder</span></h1>
+    <a class="logo" href="/" aria-label="Market Playbook"><img src="/mp-zeichen-verlauf.svg" alt="" width="48" height="48" /></a>
+    <h1 class="rein d2">Wie Berufstätige mit <span class="verlauf">rund 1 Stunde pro Woche</span> ihr eigenes Portfolio aufbauen</h1>
+    <p class="unter rein d3">Ohne tägliche Marktanalyse und ohne Tipps aus Social Media</p>
   </section>
 
   <div class="buehne rein d4">
     <div class="buehne-rahmen">
-      <p class="video-einordnung">Claudio erklärt dir in 14 Minuten, <b>wie wir arbeiten und für wen das passt.</b></p>
       <div class="video-block">
-        <div class="mp-player" data-name="vsl_experience" data-src="/api/vsl?v=lang" data-poster="/vsl-poster.jpg"></div>
+        <div class="mp-player" data-name="vsl_experience" data-src="/api/vsl?v=lang" data-auto data-poster="/vsl-poster.jpg"></div>
       </div>
-      <script defer src="/vsl-player.js?v=2"></script>
+      <script defer src="/vsl-player.js?v=3"></script>
     </div>
   </div>
 
   <section class="block breit" id="fallstudien">
-    <div class="kopfzeile einblenden"><h2>Kundenstimmen</h2></div>
+    <div class="kopfzeile einblenden"><h2 class="kasten">Client Success Stories</h2></div>
     <div class="studien">
       <article class="fall studie einblenden">
         <h3>Tomasz - Familienvater, 3 Kinder</h3>
         <div class="mp-player" data-name="fall_tomasz" data-src="/api/vsl?v=tomasz" data-poster="/experience-bilder/breakdown-100k-portfolio-3-wochen.jpg"></div>
-        <ul><li>Null Vorerfahrung, kaum Zeit neben Job und Familie</li><li>Rund 1 Stunde pro Woche</li><li>Fester Ansprechpartner ab dem ersten Tag</li></ul>
+        <ul><li>Über 100.000 € auf dem Konto, nie investiert</li><li>Wollte nie selbst zum Analysten werden</li><li>Call verpasst? In 10 Minuten zusammengefasst</li></ul>
       </article>
       <article class="fall studie einblenden">
         <h3>Max - Elektroniker, 19</h3>
         <div class="mp-player" data-name="fall_max" data-src="/api/vsl?v=max" data-poster="/experience-bilder/breakdown-max-portfolio-30-tage.jpg"></div>
-        <ul><li>Vorher nach Namen statt nach Daten gekauft</li><li>Weiß jetzt, warum er was hält</li><li>Rund 1 Stunde pro Woche</li></ul>
+        <ul><li>Kaufte, was auf Social Media im Trend war</li><li>Kann heute begründen, warum er eine Aktie hält</li><li>Antwort per WhatsApp in 1 bis 2 Stunden</li></ul>
       </article>
       <article class="fall studie einblenden">
         <h3>Lorenz - Angestellter, 21</h3>
         <div class="mp-player" data-name="fall_lorenz" data-src="/api/vsl?v=lorenz" data-poster="/experience-bilder/breakdown-lorenz-chaos-zum-system.jpg"></div>
-        <ul><li>3 Jahre investiert, ohne System</li><li>Social Media als Quelle ersetzt</li><li>Rund 1 Stunde pro Woche</li></ul>
+        <ul><li>Einzelne Gewinner, Depot trotzdem im Minus</li><li>Zu viele Aktien, die nicht zusammenpassten</li><li>Makro Deep Dive statt Social-Media-Lärm</li></ul>
       </article>
       <article class="fall studie einblenden">
         <h3>Leonhard - Angestellter, 24</h3>
         <div class="mp-player" data-name="fall_leonhard" data-src="/api/vsl?v=leonhard" data-poster="/experience-bilder/breakdown-leonhard-finanzanfaenger.jpg"></div>
-        <ul><li>Vorher nur eine Lebensversicherung</li><li>Erstes eigenes Portfolio</li><li>Jede Firma einzeln erklärt</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="block breit" id="breakdowns">
-    <div class="kopfzeile einblenden"><h2>Erfahrungen</h2></div>
-    <div class="faelle">
-      <article class="fall einblenden">
-        <h3>Stefan - Familienvater, 40</h3>
-        <div class="yt" data-yt="5UjOgsX_p6I"><button type="button" aria-label="Video abspielen: Vom Alleingang zum festen Ansprechpartner"><img src="/experience-bilder/5UjOgsX_p6I.jpg" alt="" loading="lazy" /><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button></div>
-        <ul><li>Ansprechpartner statt Analyse-Mails</li><li>Nachkäufe mit klarer Begründung</li><li>Fragen am selben Tag geklärt</li></ul>
-      </article>
-      <article class="fall einblenden">
-        <h3>Jan - Profisportler und Student, 23</h3>
-        <div class="yt" data-yt="49srlf9BdSM"><button type="button" aria-label="Video abspielen: Klare Ausstiege neben Sport und Studium"><img src="/experience-bilder/49srlf9BdSM.jpg" alt="" loading="lazy" /><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button></div>
-        <ul><li>Marktanalyse nur noch rund 1 Stunde pro Woche</li><li>Machbar neben Training und Studium</li><li>Seit über 2 Jahren dabei</li></ul>
-      </article>
-      <article class="fall einblenden">
-        <h3>Simon - Unternehmer in Dubai</h3>
-        <div class="yt" data-yt="ueHYNB8RIQQ"><button type="button" aria-label="Video abspielen: Vom Influencer-Lärm zum eigenen Verständnis"><img src="/experience-bilder/ueHYNB8RIQQ.jpg" alt="" loading="lazy" /><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button></div>
-        <ul><li>Neben der eigenen Firma machbar</li><li>Keine Käufe mehr nach Social-Media-Tipps</li><li>Jede Frage per Sprachnachricht geklärt</li></ul>
-      </article>
-      <article class="fall einblenden">
-        <h3>Lorenz - Angestellter, 21</h3>
-        <div class="yt" data-yt="Tbs0cQkVidE"><button type="button" aria-label="Video abspielen: Von Social-Media-Tipps zum eigenen System"><img src="/experience-bilder/Tbs0cQkVidE.jpg" alt="" loading="lazy" /><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button></div>
-        <ul><li>Social Media als Quelle ersetzt</li><li>Portfolio mit System statt Einzeltipps</li><li>1 bis 2 Stunden pro Woche</li></ul>
-      </article>
-      <article class="fall einblenden">
-        <h3>Max - Elektroniker, 19</h3>
-        <div class="yt" data-yt="yvD4riRVdd4"><button type="button" aria-label="Video abspielen: Raus aus dem Nebel, rein ins Verständnis"><img src="/experience-bilder/yvD4riRVdd4.jpg" alt="" loading="lazy" /><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button></div>
-        <ul><li>Mit null Vorwissen gestartet</li><li>Keine stundenlangen Analysen mehr</li><li>Versteht jetzt, wie der Markt funktioniert</li></ul>
-      </article>
-      <article class="fall einblenden">
-        <h3>Manuel - aus Österreich, 24</h3>
-        <div class="yt" data-yt="BV5AjMEJeCQ"><button type="button" aria-label="Video abspielen: Vom Coin-Sammeln zum aufgeräumten Portfolio"><img src="/experience-bilder/BV5AjMEJeCQ.jpg" alt="" loading="lazy" /><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button></div>
-        <ul><li>Spekulative Hype-Coins aussortiert</li><li>Wenige Coins mit klarem Grund</li><li>Seit fast 2 Jahren dabei</li></ul>
+        <ul><li>Mit rund 20 eine Lebensversicherung, sonst kein Plan</li><li>Traute sich nur an ein paar hundert Euro heran</li><li>15 Positionen, jede Firma einzeln erklärt</li></ul>
       </article>
     </div>
   </section>
 
   <section class="block" id="stimmen">
-    <div class="kopfzeile spalte einblenden"><h2>Was uns Mitglieder schreiben</h2></div>
+    <div class="kopfzeile spalte einblenden"><h2 class="kasten">Case Studies</h2></div>
     <div class="breit wand-rahmen"><div class="wand">
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>seit 3 Wochen dabei</span></header><p class="cs-satz">„Zum ersten Mal einen Plan an der Börse“</p><button class="ks-bild" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k1.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="738" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Marco</b>seit Mai 2026 dabei</span></header><p class="cs-satz">„Kurz, knapp und leicht verständlich“</p><button class="ks-bild" type="button" aria-label="Nachricht von Marco vergrößern"><img src="/kundenstimmen/k5.jpg" alt="Nachricht von Marco" loading="lazy" width="560" height="790" /></button></article>
-      <article class="cs"><header><i>P</i><span><b>Phillip</b>in der WhatsApp-Gruppe</span></header><p class="cs-satz">„Du hast wirklich Ahnung davon“</p><button class="ks-bild" type="button" aria-label="Nachricht von Phillip vergrößern"><img src="/kundenstimmen/k2.jpg" alt="Nachricht von Phillip" loading="lazy" width="560" height="871" /></button></article>
-      <article class="cs"><header><i>A</i><span><b>Andre</b>an den Kundenbetreuer</span></header><p class="cs-satz">„Schnell, aber nicht aufdringlich“</p><button class="ks-bild" type="button" aria-label="Nachricht von Andre vergrößern"><img src="/kundenstimmen/k6.jpg" alt="Nachricht von Andre" loading="lazy" width="560" height="1026" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>per Instagram</span></header><p class="cs-satz">„Anfangs vorsichtig, jetzt überzeugt“</p><button class="ks-bild" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k3.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="550" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>an Claudio</span></header><p class="cs-satz">„Top Analysen von dir“</p><button class="ks-bild" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k8.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="752" /></button></article>
-      <article class="cs"><header><i>K</i><span><b>Kevin</b>teilt sein Depot</span></header><p class="cs-satz">„Nach 4 Wochen dabei“</p><button class="ks-bild" type="button" aria-label="Nachricht von Kevin vergrößern"><img src="/kundenstimmen/k4.jpg" alt="Nachricht von Kevin" loading="lazy" width="560" height="494" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>nach der Spätschicht</span></header><p class="cs-satz">„Gute Arbeit, Jungs“</p><button class="ks-bild" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k7.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="737" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>an Claudio</span></header><p class="cs-satz">„Det läuft, Claudio“</p><button class="ks-bild" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k9.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="776" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>teilt sein Depot</span></header><p class="cs-satz">„Hier mein aktuelles Portfolio“</p><button class="ks-bild" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k10.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="771" /></button></article>
+      <div class="sp">
+      <article class="cs"><header><i>M</i><span><b>Mitglied</b>seit 3 Wochen dabei</span></header><p class="cs-satz">„Zum ersten Mal einen Plan an der Börse“</p><button class="ks-bild" style="--ar:560/738" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k1.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="738" /></button></article>
+      <article class="cs"><header><i>A</i><span><b>Andre</b>an den Kundenbetreuer</span></header><p class="cs-satz">„Schnell, aber nicht aufdringlich“</p><button class="ks-bild" style="--ar:560/1026" type="button" aria-label="Nachricht von Andre vergrößern"><img src="/kundenstimmen/k6.jpg" alt="Nachricht von Andre" loading="lazy" width="560" height="1026" /></button></article>
+      <article class="cs"><header><i>M</i><span><b>Mitglied</b>teilt sein Depot</span></header><p class="cs-satz">„Hier mein aktuelles Portfolio“</p><button class="ks-bild" style="--ar:560/771" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k10.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="771" /></button></article>
+      </div>
+      <div class="sp">
+      <article class="cs"><header><i>M</i><span><b>Mitglied</b>per Instagram</span></header><p class="cs-satz">„Anfangs vorsichtig, jetzt überzeugt“</p><button class="ks-bild" style="--ar:560/550" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k3.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="550" /></button></article>
+      <article class="cs"><header><i>M</i><span><b>Mitglied</b>an Claudio</span></header><p class="cs-satz">„Top Analysen von dir“</p><button class="ks-bild" style="--ar:560/752" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k8.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="752" /></button></article>
+      <article class="cs"><header><i>K</i><span><b>Kevin</b>teilt sein Depot</span></header><p class="cs-satz">„Nach 4 Wochen dabei“</p><button class="ks-bild" style="--ar:560/494" type="button" aria-label="Nachricht von Kevin vergrößern"><img src="/kundenstimmen/k4.jpg" alt="Nachricht von Kevin" loading="lazy" width="560" height="494" /></button></article>
+      <article class="cs"><header><i>M</i><span><b>Mitglied</b>nach der Spätschicht</span></header><p class="cs-satz">„Gute Arbeit, Jungs“</p><button class="ks-bild" style="--ar:560/737" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k7.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="737" /></button></article>
+      </div>
+      <div class="sp">
+      <article class="cs"><header><i>M</i><span><b>Marco</b>seit Mai 2026 dabei</span></header><p class="cs-satz">„Kurz, knapp und leicht verständlich“</p><button class="ks-bild" style="--ar:560/790" type="button" aria-label="Nachricht von Marco vergrößern"><img src="/kundenstimmen/k5.jpg" alt="Nachricht von Marco" loading="lazy" width="560" height="790" /></button></article>
+      <article class="cs"><header><i>P</i><span><b>Phillip</b>in der WhatsApp-Gruppe</span></header><p class="cs-satz">„Du hast wirklich Ahnung davon“</p><button class="ks-bild" style="--ar:560/871" type="button" aria-label="Nachricht von Phillip vergrößern"><img src="/kundenstimmen/k2.jpg" alt="Nachricht von Phillip" loading="lazy" width="560" height="871" /></button></article>
+      <article class="cs"><header><i>M</i><span><b>Mitglied</b>an Claudio</span></header><p class="cs-satz">„Det läuft, Claudio“</p><button class="ks-bild" style="--ar:560/776" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k9.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="776" /></button></article>
+      </div>
       </div><p class="wisch">Zur Seite wischen</p></div>
+  </section>
+
+  <section class="block breit" id="breakdowns">
+    <div class="faelle">
+      <article class="stimme einblenden">
+        <h3 class="pille">Stefan <span>Familienvater, 40</span></h3>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/5UjOgsX_p6I?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul><li>5 Jahre allein probiert, fast ein Totalschaden</li><li>Vorher Analyse-Mails, aber kein Ansprechpartner</li><li>Rückmeldung innerhalb von ein paar Stunden</li></ul>
+      </article>
+      <article class="stimme einblenden">
+        <h3 class="pille">Jan <span>Profisportler und Student, 23</span></h3>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/49srlf9BdSM?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul><li>Wusste früher nicht, wann er aussteigen soll</li><li>10 bis 15 Minuten am Tag neben Sport und Studium</li><li>Sorge vorher: „Kann es vielleicht ein Scam sein?“</li></ul>
+      </article>
+      <article class="stimme einblenden">
+        <h3 class="pille">Simon <span>Unternehmer in Dubai</span></h3>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/ueHYNB8RIQQ?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul><li>Keine Zeit, sich selbst einzulesen</li><li>Blendet die Meinungen von Influencern aus</li><li>Überzeugt hat ihn das offene Portfolio</li></ul>
+      </article>
+      <article class="stimme einblenden">
+        <h3 class="pille">Lorenz <span>Angestellter, 21</span></h3>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/Tbs0cQkVidE?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul><li>Angst vorher: „so viele Scammer da draußen“</li><li>Erst ein paar Tage geschrieben, „null aufdringlich“</li><li>1 Deep Dive pro Woche, rund 1 Stunde</li></ul>
+      </article>
+      <article class="stimme einblenden">
+        <h3 class="pille">Max <span>Elektroniker, 19</span></h3>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/yvD4riRVdd4?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul><li>Gestartet mit „null Finanz-IQ“</li><li>Vor dem Beitritt Kundenfeedback und Track Record geprüft</li><li>Muss nicht mehr 2 bis 4 Stunden am Tag analysieren</li></ul>
+      </article>
+      <article class="stimme einblenden">
+        <h3 class="pille">Manuel <span>aus Österreich, 24</span></h3>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/BV5AjMEJeCQ?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <ul><li>Hatte zu viele Coins, als Erstes wurde aufgeräumt</li><li>Woche in 30 bis 60 Minuten Video zusammengefasst</li><li>Das persönliche Gespräch nahm ihm die Zweifel</li></ul>
+      </article>
+    </div>
     <p class="hinweis-fuss spalte">Einzelne Erfahrungen von Mitgliedern, aus Videogesprächen und Nachrichten an uns übernommen. Vergangene Entwicklungen sind kein verlässlicher Hinweis auf künftige Ergebnisse. Keine Anlageberatung: Jedes Mitglied entscheidet selbst über seine Geldanlage.</p>
   </section>
+
 </main>
 
 <div class="ks-gross" id="ks-gross" hidden><img alt="" /></div>
@@ -383,21 +437,24 @@ section.block{padding-top:96px}
     els.forEach(function(e){ io.observe(e); });
     setTimeout(function(){ els.forEach(function(e){ e.classList.add("da"); }); }, 4000);
   }
-  /* YouTube erst beim Klick laden (nocookie), vorher nur das Vorschaubild */
-  document.querySelectorAll(".yt").forEach(function(box){
-    box.querySelector("button").addEventListener("click", function(){
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.yt + "?autoplay=1&rel=0";
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      f.allowFullscreen = true; f.title = "Kundengespräch";
-      box.innerHTML = ""; box.appendChild(f);
-      if (typeof window.va === "function") window.va("event", { name: "testimonial_start", data: { video: box.dataset.yt } });
-    });
-  });
   /* Immer nur ein Video gleichzeitig: startet eines, halten die anderen an (VSL und Fallstudien) */
   document.addEventListener("play", function(e){
+    if (e.target.muted && e.target.closest(".mp-player.vorlauf")) return; /* stummer Vorlauf hält nichts an */
     document.querySelectorAll(".mp-player video").forEach(function(v){ if (v !== e.target && !v.paused) v.pause(); });
   }, true);
+  /* Case Studies: alle Spalten enden auf der Höhe der kürzesten, der Rest wird unten an den Screenshots gekürzt */
+  function buendig(){
+    var sp = [].slice.call(document.querySelectorAll(".sp")), bilder = document.querySelectorAll(".cs .ks-bild");
+    bilder.forEach(function(b){ b.style.height = ""; b.style.aspectRatio = ""; });
+    if (innerWidth < 701) return;
+    var h = sp.map(function(x){ return x.offsetHeight; }), ziel = Math.min.apply(null, h);
+    sp.forEach(function(x, i){
+      var bs = [].slice.call(x.querySelectorAll(".ks-bild")), ab = (h[i] - ziel) / bs.length, hs = bs.map(function(b){ return b.getBoundingClientRect().height; });
+      bs.forEach(function(b, n){ b.style.aspectRatio = "auto"; b.style.height = (hs[n] - ab) + "px"; });
+    });
+  }
+  buendig(); addEventListener("resize", buendig);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buendig);
   /* Screenshots gross */
   var g = document.getElementById("ks-gross"), bild = g.querySelector("img");
   document.querySelectorAll(".ks-bild").forEach(function(b){ b.addEventListener("click", function(){ bild.src = b.querySelector("img").src; g.hidden = false; }); });
