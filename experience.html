@@ -294,8 +294,8 @@ footer{background:none}
 /* Case Studies versetzt wie bei Goh, aber unten bündig: 3 feste Spalten, die Höhen gleicht das Skript unten an (Manuel 1.12.) */
 .sp{display:contents}
 /* weiße Schnittkanten in drei Screenshots wegdrücken */
-.cs img[src$="k4.jpg"]{transform:scale(1.03);transform-origin:50% 0}
-.cs img[src$="k6.jpg"]{transform:scale(1.04);transform-origin:0 0}
+.cs img[src*="/k4"]{transform:scale(1.03);transform-origin:50% 0}
+.cs img[src*="/k6"]{transform:scale(1.04);transform-origin:0 0}
 .cs img[src$="k8.jpg"]{transform:scale(1.03);transform-origin:50% 100%}
 @media (min-width:701px){
   .wand-rahmen{max-width:1140px}
@@ -305,6 +305,11 @@ footer{background:none}
   .cs .ks-bild:after{height:34px}
   .cs-satz{min-height:0}
 }
+/* Case Studies ohne Namen, die Aussage groß und im Kern blau hinterlegt (Manuel 1.12.) */
+.cs-satz{color:#f4f5f8;font-size:21px;line-height:1.28}
+.cs-satz mark{white-space:nowrap;background:#2f6bff;color:#fff;padding:.02em .24em .06em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cs-satz:after{display:none}
+.cs-satz+.ks-bild{margin-top:14px!important}
 .stimme .pille{display:table;margin:0 auto 16px;padding:8px 18px;border-radius:999px;background:rgba(77,149,255,.10);box-shadow:inset 0 0 0 1px rgba(77,149,255,.38);font-size:15px;font-weight:500;letter-spacing:-.01em;text-align:center;text-wrap:balance}
 .stimme .pille span{font-weight:700;color:#8fb4ff;margin-left:4px}
 .stimme .yt{border-radius:18px;margin:0 0 14px}
@@ -363,20 +368,20 @@ footer{background:none}
     <div class="kopfzeile spalte einblenden"><h2 class="kasten">Case Studies</h2></div>
     <div class="breit wand-rahmen"><div class="wand">
       <div class="sp">
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>seit 3 Wochen dabei</span></header><p class="cs-satz">„Zum ersten Mal einen Plan an der Börse“</p><button class="ks-bild" style="--ar:560/738" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k1.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="738" /></button></article>
-      <article class="cs"><header><i>A</i><span><b>Andre</b>an den Kundenbetreuer</span></header><p class="cs-satz">„Schnell, aber nicht aufdringlich“</p><button class="ks-bild" style="--ar:560/1026" type="button" aria-label="Nachricht von Andre vergrößern"><img src="/kundenstimmen/k6.jpg" alt="Nachricht von Andre" loading="lazy" width="560" height="1026" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>teilt sein Depot</span></header><p class="cs-satz">„Hier mein aktuelles Portfolio“</p><button class="ks-bild" style="--ar:560/771" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k10.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="771" /></button></article>
+      <article class="cs"><p class="cs-satz">„Zum ersten Mal habe ich das Gefühl, ich habe <mark>einen Plan an der Börse</mark>“</p><button class="ks-bild" style="--ar:560/738" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k1.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="738" /></button></article>
+      <article class="cs"><p class="cs-satz">„Für mich war es die <mark>richtige Entscheidung</mark>, mit euch zusammen den Weg zu gehen“</p><button class="ks-bild" style="--ar:560/1026" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k6-ohne-namen.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="1026" /></button></article>
+      <article class="cs"><button class="ks-bild" style="--ar:560/771" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k10.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="771" /></button></article>
       </div>
       <div class="sp">
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>per Instagram</span></header><p class="cs-satz">„Anfangs vorsichtig, jetzt überzeugt“</p><button class="ks-bild" style="--ar:560/550" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k3.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="550" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>an Claudio</span></header><p class="cs-satz">„Top Analysen von dir“</p><button class="ks-bild" style="--ar:560/752" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k8.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="752" /></button></article>
-      <article class="cs"><header><i>K</i><span><b>Kevin</b>teilt sein Depot</span></header><p class="cs-satz">„Nach 4 Wochen dabei“</p><button class="ks-bild" style="--ar:560/494" type="button" aria-label="Nachricht von Kevin vergrößern"><img src="/kundenstimmen/k4.jpg" alt="Nachricht von Kevin" loading="lazy" width="560" height="494" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>nach der Spätschicht</span></header><p class="cs-satz">„Gute Arbeit, Jungs“</p><button class="ks-bild" style="--ar:560/737" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k7.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="737" /></button></article>
+      <article class="cs"><p class="cs-satz">„War anfangs vorsichtig […] hast mich <mark>endgültig überzeugt</mark>“</p><button class="ks-bild" style="--ar:560/550" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k3.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="550" /></button></article>
+      <article class="cs"><p class="cs-satz">„<mark>Top Analysen</mark> von dir“</p><button class="ks-bild" style="--ar:560/752" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k8.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="752" /></button></article>
+      <article class="cs"><button class="ks-bild" style="--ar:560/494" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k4-ohne-namen.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="494" /></button></article>
+      <article class="cs"><p class="cs-satz">„<mark>Gute Arbeit</mark>, Jungs“</p><button class="ks-bild" style="--ar:560/737" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k7.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="737" /></button></article>
       </div>
       <div class="sp">
-      <article class="cs"><header><i>M</i><span><b>Marco</b>seit Mai 2026 dabei</span></header><p class="cs-satz">„Kurz, knapp und leicht verständlich“</p><button class="ks-bild" style="--ar:560/790" type="button" aria-label="Nachricht von Marco vergrößern"><img src="/kundenstimmen/k5.jpg" alt="Nachricht von Marco" loading="lazy" width="560" height="790" /></button></article>
-      <article class="cs"><header><i>P</i><span><b>Phillip</b>in der WhatsApp-Gruppe</span></header><p class="cs-satz">„Du hast wirklich Ahnung davon“</p><button class="ks-bild" style="--ar:560/871" type="button" aria-label="Nachricht von Phillip vergrößern"><img src="/kundenstimmen/k2.jpg" alt="Nachricht von Phillip" loading="lazy" width="560" height="871" /></button></article>
-      <article class="cs"><header><i>M</i><span><b>Mitglied</b>an Claudio</span></header><p class="cs-satz">„Det läuft, Claudio“</p><button class="ks-bild" style="--ar:560/776" type="button" aria-label="Nachricht von Mitglied vergrößern"><img src="/kundenstimmen/k9.jpg" alt="Nachricht von Mitglied" loading="lazy" width="560" height="776" /></button></article>
+      <article class="cs"><p class="cs-satz">„Durch die wöchentlichen Infocalls bleibt man <mark>top informiert</mark>“</p><button class="ks-bild" style="--ar:560/790" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k5-ohne-namen.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="790" /></button></article>
+      <article class="cs"><p class="cs-satz">„Mittlerweile seh ich, dass du <mark>wirklich Ahnung</mark> davon hast“</p><button class="ks-bild" style="--ar:560/871" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k2-ohne-namen.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="871" /></button></article>
+      <article class="cs"><button class="ks-bild" style="--ar:560/776" type="button" aria-label="Nachricht vergrößern"><img src="/kundenstimmen/k9.jpg" alt="Nachricht eines Kunden" loading="lazy" width="560" height="776" /></button></article>
       </div>
       </div><p class="wisch">Zur Seite wischen</p></div>
   </section>
