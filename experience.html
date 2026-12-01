@@ -266,7 +266,9 @@ section.block{padding-top:96px}
 /* Umbau 1.12.2026 nach Goh (Manuel): Dachzeile + Nutzen-Überschrift, Vorlauf der Videos, Case Studies vor YouTube,
    YouTube direkt eingebettet mit Namenspille und Haken */
 /* Ohne Glow, Verlauf und Einflug (Manuel 1.12.): neutraler Grund, Blau nur als Akzent */
-html,body{background:#0b0b0c}
+html{background:#0a0a0b}
+/* ganz leichter Farbverlauf über die Seitenlänge, Stufen wie bei Goh, nur in Blau (Manuel 1.12.) */
+body{background:linear-gradient(rgba(77,149,255,0) 0%,rgba(77,149,255,.027) 18%,rgba(77,149,255,.07) 34%,rgba(77,149,255,.11) 48%,rgba(77,149,255,.07) 62%,rgba(77,149,255,.024) 80%,rgba(77,149,255,0) 96%) #0a0a0b}
 .hero:before{display:none}
 .logo{display:block;width:48px;margin:0 auto 22px}
 .logo img{display:block}
@@ -279,7 +281,7 @@ html,body{background:#0b0b0c}
 .cs header i{background:#2f6bff}
 .ks-bild:hover,.ks-bild:focus-visible{transform:none}
 .mp-start-kreis{box-shadow:none!important}
-footer{background:#0b0b0c}
+footer{background:none}
 .hero h1{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.14;letter-spacing:-.03em;max-width:22em}
 .hero p.unter{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--text);max-width:none;margin:0 auto}
 .hero{padding-top:28px}
@@ -337,22 +339,22 @@ footer{background:#0b0b0c}
       <article class="fall studie einblenden">
         <h3>Tomasz - Familienvater, 3 Kinder</h3>
         <div class="mp-player" data-name="fall_tomasz" data-src="/api/vsl?v=tomasz" data-poster="/experience-bilder/breakdown-100k-portfolio-3-wochen.jpg"></div>
-        <ul><li>Über 100.000 € auf dem Konto, nie investiert</li><li>Wollte nie selbst zum Analysten werden</li><li>Call verpasst? In 10 Minuten zusammengefasst</li></ul>
+        <ul><li>Ließ über 100.000 € ungenutzt auf der Bank liegen</li><li>Investiert heute, ohne stundenlang zu recherchieren</li><li>1 Stunde pro Woche neben Job und 3 Kindern</li></ul>
       </article>
       <article class="fall studie einblenden">
         <h3>Max - Elektroniker, 19</h3>
         <div class="mp-player" data-name="fall_max" data-src="/api/vsl?v=max" data-poster="/experience-bilder/breakdown-max-portfolio-30-tage.jpg"></div>
-        <ul><li>Kaufte, was auf Social Media im Trend war</li><li>Kann heute begründen, warum er eine Aktie hält</li><li>Antwort per WhatsApp in 1 bis 2 Stunden</li></ul>
+        <ul><li>Kaufte früher, was auf Social Media im Trend war</li><li>Hat heute eine klare Strategie</li><li>Weiß bei seinen Aktien, warum er sie hält</li></ul>
       </article>
       <article class="fall studie einblenden">
         <h3>Lorenz - Angestellter, 21</h3>
         <div class="mp-player" data-name="fall_lorenz" data-src="/api/vsl?v=lorenz" data-poster="/experience-bilder/breakdown-lorenz-chaos-zum-system.jpg"></div>
-        <ul><li>Einzelne Gewinner, Depot trotzdem im Minus</li><li>Zu viele Aktien, die nicht zusammenpassten</li><li>Makro Deep Dive statt Social-Media-Lärm</li></ul>
+        <ul><li>Hatte zu viele Aktien, die nicht zusammenpassten</li><li>Versteht nach 3 Jahren endlich, wie der Markt funktioniert</li><li>Keine Panikkäufe und Panikverkäufe mehr</li></ul>
       </article>
       <article class="fall studie einblenden">
         <h3>Leonhard - Angestellter, 24</h3>
         <div class="mp-player" data-name="fall_leonhard" data-src="/api/vsl?v=leonhard" data-poster="/experience-bilder/breakdown-leonhard-finanzanfaenger.jpg"></div>
-        <ul><li>Mit rund 20 eine Lebensversicherung, sonst kein Plan</li><li>Traute sich nur an ein paar hundert Euro heran</li><li>15 Positionen, jede Firma einzeln erklärt</li></ul>
+        <ul><li>Hatte mit rund 20 nur eine Lebensversicherung, sonst keinen Plan</li><li>Traute sich kaum zu investieren, hat heute sein erstes Portfolio</li><li>Versteht mit 1 Stunde pro Woche, was seine Aktien machen</li></ul>
       </article>
     </div>
   </section>
@@ -384,32 +386,32 @@ footer{background:#0b0b0c}
       <article class="stimme einblenden">
         <h3 class="pille">Stefan <span>Familienvater, 40</span></h3>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/5UjOgsX_p6I?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <ul><li>5 Jahre allein probiert, fast ein Totalschaden</li><li>Vorher Analyse-Mails, aber kein Ansprechpartner</li><li>Rückmeldung innerhalb von ein paar Stunden</li></ul>
+        <ul><li>Hat es 5 Jahre allein probiert, fast ein Totalschaden</li><li>Hat heute Struktur im Depot</li><li>Fester Ansprechpartner statt nur Analyse-Mails</li></ul>
       </article>
       <article class="stimme einblenden">
         <h3 class="pille">Jan <span>Profisportler und Student, 23</span></h3>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/49srlf9BdSM?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <ul><li>Wusste früher nicht, wann er aussteigen soll</li><li>10 bis 15 Minuten am Tag neben Sport und Studium</li><li>Sorge vorher: „Kann es vielleicht ein Scam sein?“</li></ul>
+        <ul><li>Wusste früher nicht, wann er aussteigen soll</li><li>Hat heute eine klare Ein- und Ausstiegsstrategie</li><li>Braucht 10 bis 15 Minuten am Tag neben Profisport und Studium</li></ul>
       </article>
       <article class="stimme einblenden">
         <h3 class="pille">Simon <span>Unternehmer in Dubai</span></h3>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/ueHYNB8RIQQ?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <ul><li>Keine Zeit, sich selbst einzulesen</li><li>Blendet die Meinungen von Influencern aus</li><li>Überzeugt hat ihn das offene Portfolio</li></ul>
+        <ul><li>Hatte keine Zeit, sich selbst einzulesen</li><li>Lässt sich nicht mehr von Influencern verunsichern</li><li>Versteht heute, worin er investiert</li></ul>
       </article>
       <article class="stimme einblenden">
         <h3 class="pille">Lorenz <span>Angestellter, 21</span></h3>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/Tbs0cQkVidE?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <ul><li>Angst vorher: „so viele Scammer da draußen“</li><li>Erst ein paar Tage geschrieben, „null aufdringlich“</li><li>1 Deep Dive pro Woche, rund 1 Stunde</li></ul>
+        <ul><li>Holte sich seine Infos nur aus Social Media</li><li>Investiert heute mit System</li><li>Ist mit rund 1 Stunde pro Woche auf dem neuesten Stand</li></ul>
       </article>
       <article class="stimme einblenden">
         <h3 class="pille">Max <span>Elektroniker, 19</span></h3>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/yvD4riRVdd4?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <ul><li>Gestartet mit „null Finanz-IQ“</li><li>Vor dem Beitritt Kundenfeedback und Track Record geprüft</li><li>Muss nicht mehr 2 bis 4 Stunden am Tag analysieren</li></ul>
+        <ul><li>Startete mit „null Finanz-IQ“</li><li>Versteht heute, was hinter den Unternehmen steckt</li><li>Muss nicht mehr stundenlang selbst analysieren</li></ul>
       </article>
       <article class="stimme einblenden">
         <h3 class="pille">Manuel <span>aus Österreich, 24</span></h3>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/BV5AjMEJeCQ?rel=0" title="Kundengespräch auf YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <ul><li>Hatte zu viele Coins, als Erstes wurde aufgeräumt</li><li>Woche in 30 bis 60 Minuten Video zusammengefasst</li><li>Das persönliche Gespräch nahm ihm die Zweifel</li></ul>
+        <ul><li>Hatte viel zu viele Coins</li><li>Hat sein Depot mit Claudio aufgeräumt</li><li>1 Call pro Woche, und er ist auf dem neuesten Stand</li></ul>
       </article>
     </div>
     <p class="hinweis-fuss spalte">Einzelne Erfahrungen von Mitgliedern, aus Videogesprächen und Nachrichten an uns übernommen. Vergangene Entwicklungen sind kein verlässlicher Hinweis auf künftige Ergebnisse. Keine Anlageberatung: Jedes Mitglied entscheidet selbst über seine Geldanlage.</p>
